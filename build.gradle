@@ -1,0 +1,31 @@
+plugins { id "com.android.application" version "9.5.3" }
+android {
+    namespace "app.sinyal"
+    compileSdk 34
+    buildToolsVersion "36.0.0"
+    defaultConfig {
+        minSdk 31
+        targetSdk 34
+        versionCode 10
+        versionName "1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    sourceSets.main.jniLibs.srcDirs = ['build/helpers']
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/libcelllock.so']
+        }
+    }
+}
+tasks.register("nativeHelper", Exec) {
+    commandLine "bash", "native.sh"
+    inputs.dir("native")
+    inputs.file("native.sh")
+    inputs.file("build.gradle")
+    outputs.dir("build/helpers")
+}
+preBuild.dependsOn nativeHelper
