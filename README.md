@@ -1,10 +1,6 @@
-# Snapdragon LTE Lock 1.0
+# Snapdragon LTE Lock
 
 An independent Android 12+ utility for phones with root access and a compatible Qualcomm modem. The app uses `su` and QMI over QRTR. It needs neither Zygisk nor a Samsung service menu. Some Snapdragon devices restrict the required NAS or DMS operations even with root.
-
-## Updating from Sinyal or Snapdragon LTE Lock 0.9
-
-Install the APK over the existing app. Keep the app data until you have unlocked the modem. The application ID remains `app.sinyal` so an update signed with the same key can read the saved lock records. If the old version restricted LTE to a single band, select its data SIM and tap **Unlock** before scanning.
 
 ## Controls
 
@@ -20,14 +16,12 @@ Grant phone access to check call state and allow root when prompted. The app rea
 
 Auto Mode checks latency about once a second by opening a TCP connection to `1.1.1.1` on port 443 when the default network is cellular, outside a VPN and not roaming. The endpoint sees the connection's public IP. The app sends no application payload or cell details. Continuous monitoring consumes battery and some mobile data.
 
-## Build and test
+## Build
 
 Install a JDK with Java 11 compilation support, Android SDK platform 34, Build Tools 36.0.0 and NDK 27.0.12077973. Set `ANDROID_HOME` to the SDK directory. Set `ANDROID_NDK_HOME` if the NDK is elsewhere. Use Bash on macOS or Linux with zip, Python 3 and a host C compiler.
 
 ```sh
 bash make.sh
-bash tests.sh
-python3 tests/audit.py build/Snapdragon-LTE-Lock-1.0.apk
 ```
 
 The SDK build signs a debug APK with the local Android debug key, or generates one in the build directory if absent. The archive contains no signing keys. A different key cannot update a previous installation. The optional Android Gradle project uses `gradle assembleDebug`.
